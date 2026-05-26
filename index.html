@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合同会社ヒロキカク | アフィリエイト・メディア開発・マーケティング支援</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 72px;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex; align-items: center;
+}
+
+.header-inner {
+  width: 100%; max-width: 1160px;
+  margin: 0 auto; padding: 0 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo {
+  display: flex; flex-direction: column; gap: 1px;
+  text-decoration: none;
+}
+.logo-ja {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700; font-size: 15px;
+  color: #1a1a1a; letter-spacing: 0.08em;
+}
+.logo-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400; font-size: 11px;
+  color: #888; letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex; align-items: center; gap: 40px;
+}
+nav a {
+  font-size: 13px; font-weight: 400;
+  color: #444; text-decoration: none;
+  letter-spacing: 0.04em;
+  position: relative; padding-bottom: 2px;
+}
+nav a::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px; background: #1a1a1a;
+  transition: width .25s ease;
+}
+nav a:hover::after { width: 100%; }
+nav a:hover { color: #1a1a1a; }
+
+.header-cta {
+  display: inline-flex; align-items: center;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: #1a1a1a;
+  padding: 10px 22px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.header-cta:hover { background: #333; }
+
+/* ─── HERO ─── */
+.hero {
+  padding-top: 72px;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  background: #fff;
+  position: relative;
+}
+
+/* Thin accent line at very top */
+.hero-accent-line {
+  position: absolute; top: 72px; left: 0; right: 0;
+  height: 2px; background: #c8a96e;
+  z-index: 1;
+}
+
+/* Main hero body */
+.hero-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1160px;
+  margin: 0 auto; width: 100%;
+  padding: 0 48px;
+  align-items: stretch;
+  position: relative; z-index: 1;
+}
+
+/* LEFT: full-height image side */
+.hero-img-col {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-img-wrap {
+  position: absolute; inset: 0;
+  background: #f0ede8;
+  overflow: hidden;
+}
+
+/* Illustrated placeholder — soft, professional */
+.hero-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #f5f2ed 0%, #ede8df 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Abstract shape — represents "growth / media / network" */
+.shape-wrap {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.shape-outer {
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,169,110,.3);
+  position: absolute;
+  animation: spin-slow 30s linear infinite;
+}
+.shape-mid {
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,169,110,.5);
+  position: absolute;
+  animation: spin-slow 20s linear infinite reverse;
+}
+.shape-inner {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(200,169,110,.12);
+  border: 1px solid rgba(200,169,110,.7);
+  position: absolute;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Dot grid pattern */
+.dot-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(160,130,80,.15) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Image label */
+.img-label {
+  position: absolute; bottom: 32px; right: 32px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 10px; letter-spacing: 0.2em;
+  color: rgba(100,80,40,.5); text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+/* RIGHT: text side */
+.hero-text-col {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 80px 0 80px 72px;
+}
+
+/* Number indicator — editorial touch */
+.hero-no {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px; letter-spacing: 0.2em;
+  color: #c8a96e; margin-bottom: 48px;
+  display: flex; align-items: center; gap: 16px;
+}
+.hero-no::after {
+  content: '';
+  flex: 1; max-width: 48px; height: 1px;
+  background: #c8a96e;
+}
+
+/* Main heading — Japanese serif + weight contrast */
+.hero-heading {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 600;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: #1a1a1a;
+  margin-bottom: 36px;
+}
+
+.hero-heading .line2 {
+  display: block;
+  font-weight: 400;
+  font-size: 0.78em;
+  color: #555;
+  margin-top: 4px;
+}
+
+/* Thin rule */
+.hero-rule {
+  width: 32px; height: 1px;
+  background: #c8a96e;
+  margin-bottom: 32px;
+}
+
+.hero-sub {
+  font-size: 14px; line-height: 2.1;
+  color: #555; font-weight: 300;
+  letter-spacing: 0.04em;
+  max-width: 380px;
+  margin-bottom: 48px;
+}
+
+/* CTA buttons — minimal, not salesy */
+.hero-cta-group {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+
+.cta-main {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #fff; background: #1a1a1a;
+  padding: 14px 28px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.cta-main:hover { background: #333; }
+.cta-main svg { flex-shrink: 0; }
+
+.cta-sub {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 400;
+  letter-spacing: 0.06em;
+  color: #1a1a1a;
+  padding: 13px 24px;
+  border: 1px solid #ccc;
+  text-decoration: none;
+  transition: border-color .2s;
+}
+.cta-sub:hover { border-color: #888; }
+
+/* Trust strip — understated */
+.trust-strip {
+  border-top: 1px solid #e8e8e8;
+  padding-top: 28px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.trust-label {
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #aaa;
+  font-weight: 400;
+}
+
+.trust-items {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+
+.trust-item {
+  font-size: 11px; color: #666;
+  background: #f7f7f7;
+  border: 1px solid #e8e8e8;
+  padding: 5px 12px;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ─── HERO BOTTOM BAR ─── */
+.hero-bottom-bar {
+  border-top: 1px solid #e8e8e8;
+  background: #fafafa;
+}
+
+.hero-bottom-inner {
+  max-width: 1160px; margin: 0 auto;
+  padding: 0 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  divide-x: 1px solid #e8e8e8;
+}
+
+.hb-item {
+  padding: 28px 40px 28px 0;
+  border-right: 1px solid #e8e8e8;
+  display: flex; align-items: center; gap: 20px;
+}
+.hb-item:first-child { padding-left: 0; }
+.hb-item:last-child { border-right: none; padding-left: 40px; }
+.hb-item:nth-child(2) { padding-left: 40px; }
+
+.hb-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px; font-weight: 300;
+  color: #1a1a1a; letter-spacing: -0.02em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.hb-num sup {
+  font-size: 13px; font-weight: 400;
+  letter-spacing: 0.02em;
+  vertical-align: super; margin-left: 1px;
+}
+
+.hb-text { }
+.hb-label {
+  font-size: 11px; color: #888;
+  letter-spacing: 0.06em; margin-bottom: 3px;
+}
+.hb-desc {
+  font-size: 12px; color: #444;
+  letter-spacing: 0.02em; line-height: 1.5;
+}
+
+/* ─── SCROLL INDICATOR ─── */
+.scroll-ind {
+  position: absolute;
+  bottom: 80px; left: 48px; /* aligns with left padding */
+  display: flex; align-items: center; gap: 10px;
+  z-index: 10;
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, #c8a96e, transparent);
+  animation: scroll-drip 1.8s ease-in-out infinite;
+}
+@keyframes scroll-drip {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+}
+.scroll-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 9px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: #aaa;
+  writing-mode: vertical-rl;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .header-inner { padding: 0 24px; }
+  nav { display: none; }
+
+  .hero-body {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .hero-img-col {
+    height: 240px;
+    position: relative;
+  }
+  .hero-img-wrap { position: relative; height: 240px; }
+  .hero-img-placeholder { height: 240px; }
+
+  .hero-text-col {
+    padding: 48px 24px 48px;
+  }
+
+  .hero-cta-group { flex-direction: column; }
+  .cta-main, .cta-sub { justify-content: center; }
+
+  .hero-bottom-inner {
+    grid-template-columns: 1fr;
+    padding: 0 24px;
+  }
+  .hb-item {
+    border-right: none;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 20px 0;
+  }
+  .hb-item:last-child { border-bottom: none; padding-left: 0; }
+  .hb-item:nth-child(2) { padding-left: 0; }
+
+  .scroll-ind { display: none; }
+}
+
+/* ─── Page-load animation ─── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-no    { animation: fade-up .7s .1s both ease-out; }
+.hero-heading { animation: fade-up .7s .2s both ease-out; }
+.hero-rule  { animation: fade-up .5s .35s both ease-out; }
+.hero-sub   { animation: fade-up .7s .38s both ease-out; }
+.hero-cta-group { animation: fade-up .6s .5s both ease-out; }
+.trust-strip { animation: fade-up .6s .6s both ease-out; }
+.hero-bottom-bar { animation: fade-up .6s .7s both ease-out; }
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-ja">合同会社ヒロキカク</span>
+      <span class="logo-en">Hirokikaku LLC.</span>
+    </a>
+    <nav>
+      <a href="#">サービス</a>
+      <a href="#">実績</a>
+      <a href="#">Insight</a>
+      <a href="#">会社概要</a>
+      <a href="#">採用</a>
+    </nav>
+    <a href="#" class="header-cta">お問い合わせ</a>
+  </div>
+</header>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <div class="hero-accent-line"></div>
+
+  <div class="hero-body">
+
+    <!-- Left: image / visual -->
+    <div class="hero-img-col">
+      <div class="hero-img-wrap">
+        <div class="hero-img-placeholder">
+          <div class="dot-grid"></div>
+          <div class="shape-wrap">
+            <div class="shape-outer"></div>
+            <div class="shape-mid"></div>
+            <div class="shape-inner"></div>
+          </div>
+          <div class="img-label">Since 2016</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: text -->
+    <div class="hero-text-col">
+      <div class="hero-no">01</div>
+
+      <h1 class="hero-heading">
+        マーケティングの力で、<br>
+        ビジネスを前へ。
+        <span class="line2">アフィリエイト・メディア・広告を一体で</span>
+      </h1>
+
+      <div class="hero-rule"></div>
+
+      <p class="hero-sub">
+        アフィリエイト事業・メディア開発・マーケティング支援を通じて、クライアントの売上向上と事業成長に貢献します。戦略立案から実行支援まで、一貫して伴走します。
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#" class="cta-main">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+          まずは30分、ご相談ください
+        </a>
+        <a href="#" class="cta-sub">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          サービス資料を見る
+        </a>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-label">主な支援業界</div>
+        <div class="trust-items">
+          <span class="trust-item">EC・通販</span>
+          <span class="trust-item">美容・コスメ</span>
+          <span class="trust-item">BtoB SaaS</span>
+          <span class="trust-item">金融・保険</span>
+          <span class="trust-item">不動産</span>
+          <span class="trust-item">人材・採用</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /hero-body -->
+
+  <!-- Scroll indicator -->
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+
+  <!-- Bottom stats bar -->
+  <div class="hero-bottom-bar">
+    <div class="hero-bottom-inner">
+      <div class="hb-item">
+        <div class="hb-num">300<sup>社</sup></div>
+        <div class="hb-text">
+          <div class="hb-label">Clients</div>
+          <div class="hb-desc">累計支援実績</div>
+        </div>
+      </div>
+      <div class="hb-item">
+        <div class="hb-num">8<sup>年</sup></div>
+        <div class="hb-text">
+          <div class="hb-label">Experience</div>
+          <div class="hb-desc">業界支援の実績年数</div>
+        </div>
+      </div>
+      <div class="hb-item">
+        <div class="hb-num">3<sup>領域</sup></div>
+        <div class="hb-text">
+          <div class="hb-label">Service</div>
+          <div class="hb-desc">アフィリ・メディア・広告</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>
